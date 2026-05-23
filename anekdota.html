@@ -1,0 +1,276 @@
+<!DOCTYPE html> 
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANEKDOTA</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    .scroll-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .scroll-card.active .scroll-content {
+      max-height: 500px;
+    }
+
+    .paper-texture {
+      background: linear-gradient(
+        to bottom,
+        #f8e7c7,
+        #f2d9aa
+      );
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-cover bg-center min-h-screen"
+      style="background-image: url('image2.jpg');">
+
+<div class="min-h-screen bg-black/50 p-6">
+
+  <!-- BACK BUTTON -->
+  <div>
+    <a href="index.html"
+       class="text-white text-3xl hover:opacity-70 transition">
+      ←
+    </a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto mt-6">
+
+    <!-- TITLE CARD -->
+    <section class="bg-white/90 backdrop-blur-md p-8 rounded-2xl shadow-2xl text-center mb-12">
+
+      <h1 class="text-5xl font-bold mb-5">
+        ANEKDOTA
+      </h1>
+
+      <h2 class="text-2xl font-semibold mb-3">
+        Kahulugan
+      </h2>
+
+      <p class="text-gray-700 leading-relaxed max-w-3xl mx-auto">
+        Ang anekdota ay isang maikling salaysay na naglalarawan ng
+        kawili-wili, nakakatawa, o makahulugang pangyayari sa buhay
+        ng isang tao.
+      </p>
+
+    </section>
+
+    <!-- EXAMPLES -->
+    <section>
+
+      <h2 class="text-4xl font-bold text-white text-center mb-10">
+        Mga Halimbawa ng Anekdota
+      </h2>
+
+      <div class="space-y-10">
+
+        <!-- SCROLL 1 -->
+        <div class="scroll-card">
+
+          <button onclick="toggleScroll(this)"
+            class="w-full relative paper-texture
+                   border-4 border-[#c89b5e]
+                   rounded-xl
+                   px-8 py-6
+                   shadow-2xl
+                   hover:scale-[1.01]
+                   transition duration-300">
+
+            <h3 class="text-3xl font-bold text-gray-800">
+              Halimbawa #1
+            </h3>
+
+          </button>
+
+          <div class="scroll-content paper-texture
+                      border-x-4 border-b-4
+                      border-[#c89b5e]
+                      rounded-b-2xl
+                      px-8 py-8
+                      shadow-xl">
+
+            <p class="italic text-gray-800 leading-relaxed text-justify">
+              Isang araw, nahuli ng guro si Juan na natutulog sa klase.
+              Tinanong siya ng guro kung bakit siya inaantok.
+              Sumagot si Juan, “Ma’am, kasi po masyadong exciting ang lecture ninyo,
+              kaya napaginipan kong nasa loob pa rin ako ng classroom.”
+            </p>
+
+          </div>
+        </div>
+
+        <!-- SCROLL 2 -->
+        <div class="scroll-card">
+
+          <button onclick="toggleScroll(this)"
+            class="w-full relative paper-texture
+                   border-4 border-[#c89b5e]
+                   rounded-xl
+                   px-8 py-6
+                   shadow-2xl
+                   hover:scale-[1.01]
+                   transition duration-300">
+
+            <h3 class="text-3xl font-bold text-gray-800">
+              Halimbawa #2
+            </h3>
+
+          </button>
+
+          <div class="scroll-content paper-texture
+                      border-x-4 border-b-4
+                      border-[#c89b5e]
+                      rounded-b-2xl
+                      px-8 py-8
+                      shadow-xl">
+
+            <p class="italic text-gray-800 leading-relaxed text-justify">
+              Habang bumibili sa tindahan si Pedro, napansin niyang kulang
+              ang sukli sa kanya. Nang sabihin niya ito sa tindera,
+              sumagot ito ng “Pasensya na iho, akala ko inflation pati sukli.”
+            </p>
+
+          </div>
+        </div>
+
+        <!-- SCROLL 3 -->
+        <div class="scroll-card">
+
+          <button onclick="toggleScroll(this)"
+            class="w-full relative paper-texture
+                   border-4 border-[#c89b5e]
+                   rounded-xl
+                   px-8 py-6
+                   shadow-2xl
+                   hover:scale-[1.01]
+                   transition duration-300">
+
+            <h3 class="text-3xl font-bold text-gray-800">
+              Halimbawa #3
+            </h3>
+
+          </button>
+
+          <div class="scroll-content paper-texture
+                      border-x-4 border-b-4
+                      border-[#c89b5e]
+                      rounded-b-2xl
+                      px-8 py-8
+                      shadow-xl">
+
+            <p class="italic text-gray-800 leading-relaxed text-justify">
+              Isang bata ang tinanong kung ano ang gusto niyang maging paglaki.
+              Sagot niya, “Gusto ko pong maging mayaman para hindi na ako
+              tinatanong ng mga kamag-anak kung may boyfriend na ako.”
+            </p>
+
+          </div>
+        </div>
+
+        <!-- SCROLL 4 -->
+        <div class="scroll-card">
+
+          <button onclick="toggleScroll(this)"
+            class="w-full relative paper-texture
+                   border-4 border-[#c89b5e]
+                   rounded-xl
+                   px-8 py-6
+                   shadow-2xl
+                   hover:scale-[1.01]
+                   transition duration-300">
+
+            <h3 class="text-3xl font-bold text-gray-800">
+              Halimbawa #4
+            </h3>
+
+          </button>
+
+          <div class="scroll-content paper-texture
+                      border-x-4 border-b-4
+                      border-[#c89b5e]
+                      rounded-b-2xl
+                      px-8 py-8
+                      shadow-xl">
+
+            <p class="italic text-gray-800 leading-relaxed text-justify">
+              Sa interview, tinanong ang aplikante kung marunong siyang
+              magtrabaho under pressure. Sagot niya:
+              “Opo sir, lalo na kapag deadline na bukas.”
+            </p>
+
+          </div>
+        </div>
+
+        <!-- SCROLL 5 -->
+        <div class="scroll-card">
+
+          <button onclick="toggleScroll(this)"
+            class="w-full relative paper-texture
+                   border-4 border-[#c89b5e]
+                   rounded-xl
+                   px-8 py-6
+                   shadow-2xl
+                   hover:scale-[1.01]
+                   transition duration-300">
+
+            <h3 class="text-3xl font-bold text-gray-800">
+              Halimbawa #5
+            </h3>
+
+          </button>
+
+          <div class="scroll-content paper-texture
+                      border-x-4 border-b-4
+                      border-[#c89b5e]
+                      rounded-b-2xl
+                      px-8 py-8
+                      shadow-xl">
+
+            <p class="italic text-gray-800 leading-relaxed text-justify">
+              Isang estudyante ang nagsabi sa kanyang nanay:
+              “Ma, pasado po ako!”
+              Tuwang-tuwa ang nanay hanggang marinig ang kasunod:
+              “...sa guidance office.”
+            </p>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+  window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+  });
+
+  function toggleScroll(button) {
+    const card = button.parentElement;
+    card.classList.toggle("active");
+  }
+</script>
+
+</body>
+</html>
