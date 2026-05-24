@@ -1,4 +1,4 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="tl">
 <head>
   <meta charset="UTF-8">
@@ -9,12 +9,7 @@
 
   <style>
     body {
-      opacity: 0;
       transition: opacity 0.4s ease-in-out;
-    }
-
-    body.loaded {
-      opacity: 1;
     }
 
     .scroll-content {
@@ -252,7 +247,39 @@
 
           </div>
         </div>
+<!-- SCROLL 6 -->
+<div class="scroll-card">
 
+  <button onclick="toggleScroll(this)"
+    class="w-full relative paper-texture
+           border-4 border-[#c89b5e]
+           rounded-xl
+           px-8 py-6
+           shadow-2xl
+           hover:scale-[1.01]
+           transition duration-300">
+
+    <h3 class="text-3xl font-bold text-gray-800">
+      Halimbawa #6
+    </h3>
+
+  </button>
+
+  <div class="scroll-content paper-texture
+              border-x-4 border-b-4
+              border-[#c89b5e]
+              rounded-b-2xl
+              px-8 py-8
+              shadow-xl">
+
+    <p class="italic text-gray-800 leading-relaxed text-justify">
+      Isang lalaki ang tinanong kung bakit lagi siyang late.
+      Sagot niya:
+      “Hindi naman po ako late, advanced lang po ang oras ninyo.”
+    </p>
+
+  </div>
+</div> 
       </div>
 
     </section>
@@ -262,10 +289,6 @@
 </div>
 
 <script>
-  window.addEventListener("load", () => {
-    document.body.classList.add("loaded");
-  });
-
   function toggleScroll(button) {
     const card = button.parentElement;
     card.classList.toggle("active");
