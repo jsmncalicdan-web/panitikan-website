@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Panitikan</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: "Papyrus", fantasy;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('mainpage.jpg');
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      cursor: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    /* FEATHER CURSOR */
+    .feather-cursor {
+      width: 40px;
+      height: 40px;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    /* ⭐ SPARKLES */
+    .sparkle {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      background: gold;
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+      pointer-events: none;
+      animation: fadeOut 0.6s linear forwards;
+      z-index: 9998;
+      filter: drop-shadow(0 0 6px gold);
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0) rotate(120deg); }
+    }
+
+    /* NAV HOVER */
+    nav a {
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #fde047;
+      text-shadow: 0 0 8px gold;
+    }
+
+    /* MEMBER CARD */
+    .member-card {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 16px;
+      border-radius: 18px;
+      transition: 0.3s;
+
+      font-family: "Papyrus", fantasy;
+    }
+
+    .member-card:hover {
+      transform: scale(1.02);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .member-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* TITLE STYLE */
+    .page-title {
+      font-family: "Papyrus", fantasy;
+      text-shadow: 0 0 10px rgba(255,215,0,0.6);
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+<!-- CURSOR -->
+<img src="penn.png" class="feather-cursor">
+
+<!-- HEADER -->
+<header class="flex justify-between items-center p-6 bg-black/40 backdrop-blur-md">
+
+  <h1 class="font-bold text-xl page-title">
+    Panitikang Pilipino
+  </h1>
+
+  <nav class="flex gap-6 font-semibold">
+    <a href="index.html">Home</a>
+    <a href="topics.html">Topics</a>
+    <a href="about.html">About Us</a>
+  </nav>
+
+</header>
+
+<!-- TITLE -->
+<main class="px-6 py-10">
+
+  <h2 class="text-4xl font-bold text-center mb-10 page-title">
+    Mga Miyembro
+  </h2>
+
+  <div class="space-y-6 max-w-5xl mx-auto">
+
+    <div class="member-card">
+      <img src="member1.jpg">
+      <div>
+        <h3 class="text-xl font-bold">JASMIN RIZE H. CALICDAN</h3>
+        <p>BSCpE 4B</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <img src="member2.jpg">
+      <div>
+        <h3 class="text-xl font-bold">CAMILLE C. CERNECHEZ</h3>
+        <p>BSCpE 4B</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <img src="member3.jpg">
+      <div>
+        <h3 class="text-xl font-bold">VINA COLEEN K. ESPELETA</h3>
+        <p>BSCpE 4B</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <img src="member4.jpg">
+      <div>
+        <h3 class="text-xl font-bold">RHEA MAE B. LAPIDO</h3>
+        <p>BSCpE 4B</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <img src="member5.jpg">
+      <div>
+        <h3 class="text-xl font-bold">ANGELICA P. RAMIREZ</h3>
+        <p>BSCpE 4B</p>
+      </div>
+    </div>
+
+    <div class="member-card">
+      <img src="member6.jpg">
+      <div>
+        <h3 class="text-xl font-bold">NINA MAE M. RUBIO</h3>
+        <p>BSCpE 4B</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // fade in
+  window.addEventListener("load", () => {
+    document.body.classList.add("loaded");
+  });
+
+  // feather cursor + sparkles
+  const feather = document.querySelector(".feather-cursor");
+
+  document.addEventListener("mousemove", (e) => {
+    feather.style.left = e.clientX + "px";
+    feather.style.top = e.clientY + "px";
+
+    const s = document.createElement("div");
+    s.classList.add("sparkle");
+    s.style.left = e.clientX + "px";
+    s.style.top = e.clientY + "px";
+
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 600);
+  });
+</script>
+
+</body>
+</html>
