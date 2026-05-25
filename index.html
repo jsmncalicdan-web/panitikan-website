@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home | Panitikan</title>
 
-  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     body {
       font-family: "Papyrus", fantasy;
-      background:
-        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
-        url('./mainpage.jpg') no-repeat center center fixed;
+
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('mainpage.jpg');
+
       background-size: cover;
-      color: white;
-      margin: 0;
+      background-position: center;
+      background-attachment: fixed;
+
       cursor: none;
     }
 
@@ -30,7 +31,7 @@
       z-index: 9999;
     }
 
-    /* STAR SPARKLES */
+    /* ⭐ STAR SPARKLES */
     .sparkle {
       position: fixed;
       width: 14px;
@@ -55,17 +56,18 @@
     }
 
     @keyframes fadeOut {
-      from {
+      0% {
         opacity: 1;
         transform: scale(1) rotate(0deg);
       }
-      to {
+
+      100% {
         opacity: 0;
         transform: scale(0) rotate(120deg);
       }
     }
 
-    /* NAV HOVER */
+    /* NAV MAGIC HOVER */
     nav a {
       transition: 0.3s ease;
     }
@@ -75,93 +77,84 @@
       text-shadow: 0 0 8px gold;
     }
 
-    /* TITLE */
+    /* TITLE STYLE */
     .main-title {
+      font-family: "Papyrus", fantasy;
       text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
     }
 
-    /* DESCRIPTION */
+    /* DESCRIPTION STYLE */
     .description {
       font-family: "Garamond", serif;
-    }
-
-    /* Disable custom cursor on mobile */
-    @media (max-width: 768px) {
-      body {
-        cursor: auto;
-      }
-
-      .feather-cursor {
-        display: none;
-      }
     }
   </style>
 </head>
 
-<body>
+<body class="text-white">
 
-  <!-- FEATHER CURSOR -->
-  <img src="./penn.png" alt="Feather Cursor" class="feather-cursor">
+<!-- FEATHER CURSOR -->
+<img src="penn.png" class="feather-cursor">
 
-  <!-- NAV -->
-  <header class="flex justify-between items-center p-6 bg-black/40 backdrop-blur-md">
-    <h1 class="font-bold text-xl">Panitikang Pilipino</h1>
+<!-- NAV -->
+<header class="flex justify-between items-center p-6 bg-black/40 backdrop-blur-md">
+  
+  <h1 class="font-bold text-xl">
+    Panitikang Pilipino
+  </h1>
 
-    <nav class="flex gap-6 font-semibold">
-      <a href="./index.html">Home</a>
-      <a href="./topics.html">Topics</a>
-      <a href="./about.html">About Us</a>
-    </nav>
-  </header>
+  <nav class="flex gap-6 font-semibold">
+    <a href="index.html">Home</a>
+    <a href="topics.html">Topics</a>
+    <a href="about.html">About Us</a>
+  </nav>
 
-  <!-- HERO -->
-  <main class="min-h-screen flex items-center px-10">
-    <div class="max-w-2xl text-left">
-      <h2 class="main-title text-5xl font-bold mb-6 leading-tight">
-        ANO ANG PANITIKAN?
-      </h2>
+</header>
 
-      <p class="description text-lg text-white/90 leading-relaxed">
-        Ang panitikan ay isang mahalagang anyo ng sining na gumagamit ng wika 
-        upang maipahayag ang damdamin, kaisipan, karanasan, at kultura ng isang 
-        tao o lipunan. Ito ay nagsisilbing salamin ng buhay at kasaysayan 
-        ng mga Pilipino, kaya’t ginagamit ito upang magbigay ng aral, aliw, 
-        inspirasyon, at mas malalim na pag-unawa sa mundo at sa ating sarili. 
+<!-- HERO -->
+<main class="min-h-screen flex items-center px-10">
 
-        Sa page na ito, matututuhan ang iba’t ibang anyong pampanitikan tulad ng:
-        maikling kuwento, nobela, alamat, pabula, at iba pang salaysay.
-      </p>
-    </div>
-  </main>
+  <div class="max-w-2xl text-left">
 
-  <!-- SCRIPT -->
-  <script>
-    const feather = document.querySelector(".feather-cursor");
-    let sparkleCooldown = false;
+    <h2 class="main-title text-5xl font-bold mb-6 leading-tight">
+      ANO BA ANG PANITIKAN?
+    </h2>
 
-    document.addEventListener("mousemove", (e) => {
-      if (feather) {
-        feather.style.left = e.clientX + "px";
-        feather.style.top = e.clientY + "px";
-      }
+    <p class="description text-lg text-white/90 leading-relaxed">
+      Ang panitikan ay isang mahalagang anyo ng sining na gumagamit ng wika 
+      upang maipahayag ang damdamin, kaisipan, karanasan, at kultura ng isang 
+      tao o lipunan. Ito ay nagsisilbing salamin ng buhay at kasaysayan 
+      ng mga Pilipino, kaya’t ginagamit ito upang magbigay ng aral, aliw, 
+      inspirasyon, at mas malalim na pag-unawa sa mundo at sa ating sarili. 
 
-      // Limit sparkles para di mag-lag
-      if (!sparkleCooldown) {
-        sparkleCooldown = true;
+      Sa page na ito, matututuhan ang iba’t ibang anyong pampanitikan tulad ng:
+      maikling kuwento, nobela, alamat, pabula, at iba pang salaysay.
+    </p>
 
-        const sparkle = document.createElement("div");
-        sparkle.classList.add("sparkle");
+  </div>
 
-        sparkle.style.left = e.clientX + "px";
-        sparkle.style.top = e.clientY + "px";
+</main>
 
-        document.body.appendChild(sparkle);
+<!-- SCRIPT -->
+<script>
+  const feather = document.querySelector(".feather-cursor");
 
-        setTimeout(() => sparkle.remove(), 600);
-        setTimeout(() => sparkleCooldown = false, 50);
-      }
-    });
-  </script>
+  document.addEventListener("mousemove", (e) => {
+
+    feather.style.left = e.clientX + "px";
+    feather.style.top = e.clientY + "px";
+
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 600);
+
+  });
+</script>
 
 </body>
 </html>
