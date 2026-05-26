@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panimula | Panitikan</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: "Papyrus", fantasy;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('mainpage.jpg');
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      cursor: none;
+      overflow-x: hidden;
+    }
+
+    /* FEATHER CURSOR */
+    .feather-cursor {
+      width: 40px;
+      height: 40px;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    /* SPARKLES */
+    .sparkle {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: gold;
+
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+
+      pointer-events: none;
+      animation: fadeOut 0.6s linear forwards;
+      z-index: 9998;
+
+      filter: drop-shadow(0 0 6px gold);
+    }
+
+    @keyframes fadeOut {
+      0% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0) rotate(120deg);
+      }
+    }
+
+    /* TITLE */
+    .main-title {
+      font-family: "Papyrus", fantasy;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    }
+
+    /* DESCRIPTION */
+    .description {
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* GLASS BOX */
+    .glass-box {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+<!-- FEATHER CURSOR -->
+<img src="penn.png" class="feather-cursor">
+
+<!-- MAIN CONTENT -->
+<main class="min-h-screen flex items-center justify-center px-6 py-10">
+
+  <div class="glass-box max-w-4xl p-10 rounded-3xl text-left text-white/90 leading-relaxed description">
+
+    <h1 class="text-4xl font-bold mb-6 text-center main-title">
+      Kahulugan ng Panitikan
+    </h1>
+
+    <p class="mb-5">
+      Ang salitang panitikan ay nagmula sa salitang-ugat na <b>“titik”</b> na nangangahulugang letra o sulat. Ito ay binubuo ng panlaping <b>“pang-”</b> at hulaping <b>“-an”</b>, kaya’t ang literal na kahulugan nito ay <b>“pang-titik-an”</b> o “pinagmumulan ng mga titik/sulat.” Sa paglipas ng panahon, ito ay naging katawagan sa mga akdang pampanitikan na nagpapahayag ng kaisipan at damdamin ng tao.
+    </p>
+
+    <p class="mb-5">
+      Ang panitikan ay tumutukoy sa mga akdang nagpapahayag ng damdamin, kaisipan, karanasan, imahinasyon, at kultura ng tao sa pamamagitan ng pasulat o pasalitang paraan. Ito ay sumasalamin sa kalagayan ng lipunan at nagbibigay-buhay sa mga saloobin ng tao sa iba’t ibang panahon.
+    </p>
+
+    <p class="mb-5">
+      Ito ay maaaring nasa anyong <b>tuluyan (prosa)</b> o <b>patula (poetry)</b>. Kabilang sa mga halimbawa nito ang maikling kwento, nobela, sanaysay, dula, alamat, mito, at tula. Sa pamamagitan ng panitikan, naipapakita ang iba’t ibang aspekto ng buhay gaya ng pag-ibig, kalungkutan, tagumpay, at pakikibaka.
+    </p>
+
+    <p class="mb-8">
+      Higit pa rito, ang panitikan ay nagsisilbing tulay ng komunikasyon sa pagitan ng nakaraan at kasalukuyan. Ipinapasa nito ang mga karanasan ng ating mga ninuno upang mas maunawaan natin ang ating pinagmulan at pagkakakilanlan bilang isang lahi.
+    </p>
+
+    <h2 class="text-3xl font-bold mb-5 text-center main-title">
+      Kahalagahan ng Panitikan sa Lipunan
+    </h2>
+
+    <p class="mb-5">
+      Mahalaga ang panitikan dahil ito ang nagsisilbing daan upang maipahayag ng tao ang kaniyang saloobin, paniniwala, at karanasan sa malikhaing paraan. Sa pamamagitan nito, nagiging mas malalim ang pag-unawa ng mga tao sa sarili, kapwa, at lipunang kanilang ginagalawan.
+    </p>
+
+    <p class="mb-5">
+      Isa sa pangunahing kahalagahan nito ay ang pagpapalawak ng kaalaman tungkol sa kultura, tradisyon, at kasaysayan ng isang bansa. Sa pagbabasa ng panitikan, natututuhan natin ang mga kuwento ng nakaraan—kung paano namuhay ang mga tao, ano ang kanilang mga pinahalagahan, at paano nabuo ang kasalukuyang lipunan.
+    </p>
+
+    <p class="mb-5">
+      Nakatutulong din ang panitikan sa paghubog ng mabuting pag-uugali dahil maraming akdang pampanitikan ang naglalaman ng mga aral sa buhay. Ito rin ay nakapagpapalakas ng kritikal na pag-iisip, imahinasyon, at kakayahang umunawa ng mas malalim na kahulugan ng mga pangyayari.
+    </p>
+
+    <p>
+      Bukod dito, mahalaga rin ito sa pagpapanatili at pagpapayaman ng wikang Filipino, gayundin sa pagpapalakas ng ating pambansang identidad bilang mga Pilipino.
+    </p>
+
+  </div>
+
+</main>
+
+<!-- SCRIPT -->
+<script>
+  const feather = document.querySelector(".feather-cursor");
+
+  document.addEventListener("mousemove", (e) => {
+    feather.style.left = e.clientX + "px";
+    feather.style.top = e.clientY + "px";
+
+    const sparkle = document.createElement("div");
+    sparkle.classList.add("sparkle");
+
+    sparkle.style.left = e.clientX + "px";
+    sparkle.style.top = e.clientY + "px";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 600);
+  });
+</script>
+
+</body>
+</html>

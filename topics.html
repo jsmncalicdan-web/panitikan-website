@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topics | Panitikan</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: "Papyrus", fantasy;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('mainpage.jpg');
+
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+      cursor: none;
+    }
+
+    /* CURSOR */
+    .feather-cursor {
+      width: 40px;
+      height: 40px;
+      position: fixed;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+    }
+
+    /* SPARKLES */
+    .sparkle {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: gold;
+
+      clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+      );
+
+      pointer-events: none;
+      animation: fadeOut 0.6s linear forwards;
+      z-index: 9998;
+
+      filter: drop-shadow(0 0 6px gold);
+    }
+
+    @keyframes fadeOut {
+      0% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(0) rotate(120deg);
+      }
+    }
+
+    /* TITLE */
+    .section-title {
+      font-family: "Papyrus", fantasy;
+      text-shadow: 0 0 10px rgba(255,215,0,0.7);
+    }
+
+    /* CARD */
+    .card {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      height:180px;
+      border-radius:20px;
+
+      font-weight:bold;
+      font-size:18px;
+
+      border:1px solid rgba(255,255,255,0.25);
+
+      transition:0.3s;
+
+      text-decoration:none;
+      color:white;
+
+      font-family: "Papyrus", fantasy;
+      letter-spacing: 2px;
+
+      position: relative;
+      overflow: hidden;
+
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+    }
+
+    /* IMAGE LAYER */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      opacity: 0.8;
+      filter: blur(0.8px);
+
+      z-index: 0;
+    }
+
+    /* TEXT */
+    .card span {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HOVER */
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255,215,0,0.6);
+    }
+
+    /* CARD IMAGES */
+    .alamat::before { background-image: url('alamat.jpg'); }
+    .anekdota::before { background-image: url('anekdota.jpg'); }
+    .pabula::before { background-image: url('pabula.jpg'); }
+    .parabula::before { background-image: url('parabula.jpg'); }
+    .sanaysay::before { background-image: url('sanaysay.jpg'); }
+    .talambuhay::before { background-image: url('talambuhay.jpg'); }
+    .talumpati::before { background-image: url('talumpati.jpg'); }
+    .balita::before { background-image: url('balita.jpg'); }
+    .nobela::before { background-image: url('nobela.jpg'); }
+    .maiklingkwento::before { background-image: url('maiklingkuwento.jpg'); }
+    .dula::before { background-image: url('dula.jpg'); }
+    .mitolohiya::before { background-image: url('mitolohiya.jpg'); }
+
+    /* LOADER */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.95);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 9999;
+    }
+
+    .pen-loader {
+      width: 130px;
+      animation: write 1.2s infinite ease-in-out;
+    }
+
+    @keyframes write {
+      0% { transform: rotate(-15deg); }
+      50% { transform: rotate(10deg); }
+      100% { transform: rotate(-15deg); }
+    }
+
+    .loading-text {
+      margin-top: 20px;
+      color: white;
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-family: "Papyrus", fantasy;
+    }
+
+    .cursor-blink {
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%,50% {opacity:1;}
+      51%,100% {opacity:0;}
+    }
+
+  </style>
+</head>
+
+<body class="text-white">
+
+<!-- CURSOR -->
+<img src="penn.png" class="feather-cursor">
+
+<!-- LOADER -->
+<div id="loader">
+
+  <img src="pen.png" class="pen-loader">
+
+  <div class="loading-text">
+    <span id="typingText"></span>
+    <span class="cursor-blink">|</span>
+  </div>
+
+</div>
+
+<!-- TOPICS -->
+<section class="max-w-6xl mx-auto px-6 py-12">
+
+  <h2 class="section-title text-3xl font-bold text-center mb-10">
+    Mga Akdang Tuluyan o Prosa
+  </h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+    <a href="alamat.html" class="topic-link card alamat">
+      <span>ALAMAT</span>
+    </a>
+
+    <a href="anekdota.html" class="topic-link card anekdota">
+      <span>ANEKDOTA</span>
+    </a>
+
+    <a href="pabula.html" class="topic-link card pabula">
+      <span>PABULA</span>
+    </a>
+
+    <a href="parabula.html" class="topic-link card parabula">
+      <span>PARABULA</span>
+    </a>
+
+    <a href="sanaysay.html" class="topic-link card sanaysay">
+      <span>SANAYSAY</span>
+    </a>
+
+    <a href="talambuhay.html" class="topic-link card talambuhay">
+      <span>TALAMBUHAY</span>
+    </a>
+
+    <a href="talumpati.html" class="topic-link card talumpati">
+      <span>TALUMPATI</span>
+    </a>
+
+    <a href="balita.html" class="topic-link card balita">
+      <span>BALITA</span>
+    </a>
+
+    <a href="nobela.html" class="topic-link card nobela">
+      <span>NOBELA</span>
+    </a>
+
+    <a href="maiklingkuwento.html" class="topic-link card maiklingkwento">
+      <span>MAIKLING KUWENTO</span>
+    </a>
+
+    <a href="dula.html" class="topic-link card dula">
+      <span>DULA</span>
+    </a>
+
+    <a href="mitolohiya.html" class="topic-link card mitolohiya">
+      <span>MITOLOHIYA</span>
+    </a>
+
+  </div>
+</section>
+
+<script>
+/* LOADER */
+const loader = document.getElementById("loader");
+const typingText = document.getElementById("typingText");
+
+const word = "Hintayin lamang...";
+let i = 0;
+
+function typeWriter(cb){
+
+  typingText.innerHTML = "";
+  i = 0;
+
+  function typing(){
+
+    if(i < word.length){
+
+      typingText.innerHTML += word[i];
+      i++;
+
+      setTimeout(typing, 80);
+
+    } else {
+
+      cb && cb();
+
+    }
+  }
+
+  typing();
+}
+
+document.querySelectorAll(".topic-link").forEach(link=>{
+
+  link.addEventListener("click", e=>{
+
+    e.preventDefault();
+
+    const dest = link.href;
+
+    loader.style.display = "flex";
+
+    typeWriter(()=>{
+
+      setTimeout(()=>window.location.href = dest,300);
+
+    });
+
+  });
+
+});
+
+/* CURSOR + SPARKLES */
+const feather = document.querySelector(".feather-cursor");
+
+document.addEventListener("mousemove",(e)=>{
+
+  feather.style.left = e.clientX + "px";
+  feather.style.top = e.clientY + "px";
+
+  const s = document.createElement("div");
+
+  s.classList.add("sparkle");
+
+  s.style.left = e.clientX + "px";
+  s.style.top = e.clientY + "px";
+
+  document.body.appendChild(s);
+
+  setTimeout(()=>s.remove(),600);
+
+});
+</script>
+
+</body>
+</html>

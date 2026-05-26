@@ -9,20 +9,37 @@
 
   <style>
     body {
-      background: url('image2.jpg') center/cover no-repeat;
+      background: url('bg2.jpg') center/cover no-repeat;
     }
 
-    .glass {
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(6px);
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      cursor: pointer;
     }
 
-    .bio-card {
-      transition: transform 0.3s ease;
+    .header {
+      padding: 1.2rem;
+      font-weight: bold;
+      font-size: 1.5rem;
+      background: #f3e2c3;
     }
 
-    .bio-card:hover {
-      transform: translateY(-6px);
+    /* FIXED CONTENT */
+    .content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease, padding 0.4s ease;
+      padding: 0 1.2rem;
+      line-height: 1.7;
+    }
+
+    /* 🔥 IMPORTANT FIX: very large max-height */
+    .card.active .content {
+      max-height: 5000px;
+      padding: 1.2rem;
     }
   </style>
 </head>
@@ -31,71 +48,90 @@
 
 <div class="min-h-screen bg-black/50 p-6">
 
-  <!-- BACK BUTTON -->
-  <a href="index.html" class="text-white text-3xl hover:opacity-70">
-    ←
-  </a>
-
   <!-- TITLE -->
   <div class="text-center text-white mt-6 mb-10">
     <h1 class="text-5xl font-bold">TALAMBUHAY</h1>
-    <p class="text-lg mt-2">Mga Halimbawa ng Talambuhay</p>
+    <p class="text-lg mt-2"></p>
   </div>
 
-  <!-- GRID -->
-  <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
+  <div class="max-w-3xl mx-auto space-y-5">
 
     <!-- CARD 1 -->
-    <div class="bio-card glass p-6 rounded-2xl shadow-xl">
-      <h2 class="text-2xl font-bold mb-2">Jose Rizal</h2>
-      <p class="text-gray-700 text-justify">
-        Si Dr. José Rizal ay pambansang bayani ng Pilipinas na sumulat ng Noli Me Tangere at El Filibusterismo.
-        Ipinaglaban niya ang kalayaan sa pamamagitan ng panulat at edukasyon.
-      </p>
+    <div class="card" onclick="toggle(this)">
+      <div class="header">JASMIN RIZE H. CALICDAN</div>
+      <div class="content">
+        WAIT LANG
+      </div>
     </div>
 
     <!-- CARD 2 -->
-    <div class="bio-card glass p-6 rounded-2xl shadow-xl">
-      <h2 class="text-2xl font-bold mb-2">Apolinario Mabini</h2>
-      <p class="text-gray-700 text-justify">
-        Kilala bilang “Utak ng Rebolusyon,” siya ay isang paralitiko ngunit naging mahalagang lider ng rebolusyon.
-      </p>
+    <div class="card" onclick="toggle(this)">
+      <div class="header">CAMILLE C. CERNECHEZ</div>
+      <div class="content">
+        Ako si Camille C. Cernechez ay isinilang noong ika-6 ng Disyembre 2003 sa Tiwi, Albay. Ako ang ikaapat sa limang anak nina G. Roberto T. Cernechez at Gng. Eufemia C. Cernechez. Sa kabila ng simpleng pamumuhay ng kanilang pamilya, sinikap ng aking mga magulang na mabigyan ng maayos na edukasyon ang lahat ng kanilang mga anak.
+
+        Natapos ko ang aking elementarya sa Dr. Jose Tamayo Memorial Elementary School at ang junior at senior high school sa Biñan Integrated National High School.
+
+        Ako ay kasalukuyang nasa ikaapat na taon ng Bachelor of Science in Computer Engineering sa Cavite State University – Carmona Campus habang nagtatrabaho bilang Virtual Assistant.
+      </div>
     </div>
 
     <!-- CARD 3 -->
-    <div class="bio-card glass p-6 rounded-2xl shadow-xl">
-      <h2 class="text-2xl font-bold mb-2">Andres Bonifacio</h2>
-      <p class="text-gray-700 text-justify">
-        Siya ang Ama ng Katipunan na naglunsad ng rebolusyon laban sa mga Kastila upang makamit ang kalayaan.
-      </p>
+    <div class="card" onclick="toggle(this)">
+      <div class="header">VINA COLEEN K. ESPELETA</div>
+      <div class="content">
+        Ako si Vina Coleen K. Espeleta, ipinanganak noong Nobyembre 24, 2003 sa Biñan, Laguna.
+
+        Nagtapos ako ng STEM strand at kasalukuyang BS Computer Engineering student sa CvSU Carmona Campus.
+
+        Isa rin akong content creator at digital creative.
+      </div>
     </div>
 
     <!-- CARD 4 -->
-    <div class="bio-card glass p-6 rounded-2xl shadow-xl">
-      <h2 class="text-2xl font-bold mb-2">Emilio Aguinaldo</h2>
-      <p class="text-gray-700 text-justify">
-        Siya ang unang pangulo ng Pilipinas at nagdeklara ng kalayaan noong Hunyo 12, 1898.
-      </p>
+    <div class="card" onclick="toggle(this)">
+      <div class="header">RHEA MAE B. LAPIDO</div>
+      <div class="content">
+        Ako si Rhea Mae B. Lapido. Lumaki ako kasama ang aking pamilya na nagsilbing inspirasyon ko sa buhay.
+
+        Ako ay kasalukuyang nag-aaral ng Computer Engineering sa CvSU Carmona Campus.
+
+        Mahilig ako magluto at mag-alaga ng halaman.
+      </div>
     </div>
 
     <!-- CARD 5 -->
-    <div class="bio-card glass p-6 rounded-2xl shadow-xl">
-      <h2 class="text-2xl font-bold mb-2">Gabriela Silang</h2>
-      <p class="text-gray-700 text-justify">
-        Isa siyang lider-rebolusyonaryo na nagpatuloy ng laban matapos mamatay ang kanyang asawa.
-      </p>
+    <div class="card" onclick="toggle(this)">
+      <div class="header">ANGELICA P. RAMIREZ</div>
+      <div class="content">
+        Ako si Angelica Ramirez, ipinanganak noong Hulyo 23, 2003 sa Masbate.
+
+        Mahilig ako sa arts at creative projects.
+
+        Ako ay BS Computer Engineering student.
+      </div>
     </div>
 
     <!-- CARD 6 -->
-    <div class="bio-card glass p-6 rounded-2xl shadow-xl">
-      <h2 class="text-2xl font-bold mb-2">Melchora Aquino</h2>
-      <p class="text-gray-700 text-justify">
-        Kilala bilang “Tandang Sora,” siya ay nag-alaga sa mga Katipunero at tumulong sa rebolusyon.
-      </p>
+    <div class="card" onclick="toggle(this)">
+      <div class="header">NINA MAE M. RUBIO</div>
+      <div class="content">
+        Ako si Niña Mae M. Rubio, ipinanganak noong Pebrero 7, 2004 sa Albay.
+
+        Sa kabila ng mga hamon sa buhay, patuloy akong nagsusumikap.
+
+        Ako ay BS Computer Engineering student sa Cavite State University.
+      </div>
     </div>
 
   </div>
 </div>
+
+<script>
+  function toggle(card) {
+    card.classList.toggle("active");
+  }
+</script>
 
 </body>
 </html>
